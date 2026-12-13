@@ -1,0 +1,3 @@
+#!/bin/sh
+set -e
+bundle exec rspec -Ilib -r ./probe.rb spec/statement_client_spec.rb:401:743 --format documentation

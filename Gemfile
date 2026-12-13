@@ -1,0 +1,13 @@
+source "https://rubygems.org"
+gem "json"
+gem "base64"
+gem "faraday", "~> 2"
+gem "faraday-gzip", ">= 1"
+gem "faraday-follow_redirects", ">= 0.3"
+gem "msgpack", ">= 1.5.1"
+gem "rspec", "~> 3.13.0"
+gem "webmock", "~> 3.0"
+gem "addressable", "~> 2.9.0"
+gem "simplecov", "~> 0.22.0"
+gem "tiny-presto", "~> 0.0.10"
+gemspec
