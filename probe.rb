@@ -11,5 +11,5 @@ abort unless JSON.method(:parse).source_location.first.start_with?(spec.full_gem
 parser = $LOADED_FEATURES.find { |f| f.match?(%r{/json/ext/parser\.(so|bundle)$}) }
 puts parser
 abort unless [spec.full_gem_path, spec.extension_dir].any? { |dir| parser.start_with?(dir + "/") }
-puts "archive #{Digest::SHA256.file(spec.cache_file)}"
+puts "archive #{Digest::SHA256.file(File.join(File.dirname(spec.full_gem_path, 2), "cache", spec.file_name))}"
 puts Bundler.load.specs.reject { |s| s.name == "json" }.map(&:full_name).sort.join(" ")
