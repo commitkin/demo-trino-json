@@ -1,0 +1,171 @@
+Production Commitkin comparison, December 13, 2026
+https://github.com/commitkin/demo-json-trino/pull/1/checks?check_run_id=151139902801
+App commitkin (2043789), conclusion failure
+A consumer passed on the base and produced a repeatable test or compiler failure on the proposed merge.
+Run 01a27030-56b5-7495-b2a7-4158757ef14a
+https://github.com/commitkin/demo-trino-json/actions/runs/49132894450
+Execution 01a27030-56c8-74dd-b76c-c61cc5e5519d
+Base 8ef33676a6e78196d9e72bbe6b9da3c6b15648c6
+Head 80c27f76ba91c571b5d167f0ca7e0b3622d251d8
+Proposed merge 753f5660634cb4dfae74ccc3c01769a4587debea
+Consumer 7961a606ea8999bca3f4f64d735cdb90c559e20b
+bundle exec rspec -Ilib -r ./probe.rb spec/statement_client_spec.rb:401:743 --format documentation
+
+Workflow excerpts in order, omitting setup and removing workflow prefixes and timestamps.
+
+=== Base
+COMMITKIN_BUNDLE {"installed":"363efa130f7b59fc9e3fc7491d3930030ec18e7b0dea18e8ea6e7d5dca264c0b","dependencies":"49411722c4e9f8645d5fd4b88558b634d77d880f42af4de153ab472ef28f7b9c","artifact":"363efa130f7b59fc9e3fc7491d3930030ec18e7b0dea18e8ea6e7d5dca264c0b"}
+COMMITKIN_TEST_START
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+["/tmp/commitkin-gem-20261213-1-7028ct/gems/json-2.21.2/lib/json/common.rb", 250]
+[[:req, :source], [:opt, :opts]]
+["/work/lib/trino/client/statement_client.rb", 31]
+/tmp/commitkin-gem-20261213-1-7028ct/gems/json-2.21.2/lib/json/ext/parser.so
+archive 363efa130f7b59fc9e3fc7491d3930030ec18e7b0dea18e8ea6e7d5dca264c0b
+addressable-2.9.2 base64-0.3.0 bigdecimal-4.1.4 bundler-2.6.9 crack-1.0.1 diff-lcs-1.6.2 docile-1.4.1 docker-api-2.5.0 excon-1.13.0 faraday-2.16.0 faraday-follow_redirects-0.5.0 faraday-gzip-3.2.0 faraday-net_http-3.5.0 hashdiff-1.3.0 logger-1.7.0 msgpack-1.8.7 net-http-0.11.0 net-protocol-0.4.0 public_suffix-7.1.0 rexml-3.4.7 rspec-3.13.2 rspec-core-3.13.7 rspec-expectations-3.13.6 rspec-mocks-3.13.9 rspec-support-3.13.8 simplecov-0.22.0 simplecov-html-0.13.2 simplecov_json_formatter-0.1.4 timeout-0.6.1 tiny-presto-0.0.10 trino-client-2.3.1 uri-1.1.3 webmock-3.42.0 zlib-3.3.1
+Run options: include {locations: {"./spec/statement_client_spec.rb" => [401, 743]}}
+
+Trino::Client::StatementClient
+  parse nested json properly
+  #query_id
+    returns query_id
+
+Finished in 0.01286 seconds (files took 0.30229 seconds to load)
+2 examples, 0 failures
+
+Coverage report generated for RSpec to /work/coverage.
+Line Coverage: 100.0% (0 / 0)
+
+=== Proposed merge
+COMMITKIN_BUNDLE {"installed":"b365c5d247a56b405cb1a7a99235d8d9ed0f296291a9ab633a051fec727ecc6b","dependencies":"49411722c4e9f8645d5fd4b88558b634d77d880f42af4de153ab472ef28f7b9c","artifact":"b365c5d247a56b405cb1a7a99235d8d9ed0f296291a9ab633a051fec727ecc6b"}
+COMMITKIN_TEST_START
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+["/tmp/commitkin-gem-20261213-1-rbcu6u/gems/json-2.21.2/lib/json/common.rb", 247]
+[[:req, :source], [:key, :on_load], [:key, :object_class], [:key, :array_class], [:keyrest, :options]]
+["/work/lib/trino/client/statement_client.rb", 31]
+/tmp/commitkin-gem-20261213-1-rbcu6u/gems/json-2.21.2/lib/json/ext/parser.so
+archive b365c5d247a56b405cb1a7a99235d8d9ed0f296291a9ab633a051fec727ecc6b
+addressable-2.9.2 base64-0.3.0 bigdecimal-4.1.4 bundler-2.6.9 crack-1.0.1 diff-lcs-1.6.2 docile-1.4.1 docker-api-2.5.0 excon-1.13.0 faraday-2.16.0 faraday-follow_redirects-0.5.0 faraday-gzip-3.2.0 faraday-net_http-3.5.0 hashdiff-1.3.0 logger-1.7.0 msgpack-1.8.7 net-http-0.11.0 net-protocol-0.4.0 public_suffix-7.1.0 rexml-3.4.7 rspec-3.13.2 rspec-core-3.13.7 rspec-expectations-3.13.6 rspec-mocks-3.13.9 rspec-support-3.13.8 simplecov-0.22.0 simplecov-html-0.13.2 simplecov_json_formatter-0.1.4 timeout-0.6.1 tiny-presto-0.0.10 trino-client-2.3.1 uri-1.1.3 webmock-3.42.0 zlib-3.3.1
+Run options: include {locations: {"./spec/statement_client_spec.rb" => [401, 743]}}
+
+Trino::Client::StatementClient
+  parse nested json properly (FAILED - 1)
+  #query_id
+    returns query_id (FAILED - 2)
+
+Failures:
+
+  1) Trino::Client::StatementClient parse nested json properly
+     Failure/Error: raise e
+
+     Trino::Client::TrinoHttpError:
+       Trino API returned unexpected data format. wrong number of arguments (given 2, expected 1)
+     # ./lib/trino/client/statement_client.rb:147:in 'Trino::Client::StatementClient#exception!'
+     # ./lib/trino/client/statement_client.rb:198:in 'Trino::Client::StatementClient#parse_body'
+     # ./lib/trino/client/statement_client.rb:94:in 'Trino::Client::StatementClient#post_query_request!'
+     # ./lib/trino/client/statement_client.rb:59:in 'Trino::Client::StatementClient#initialize'
+     # ./spec/statement_client_spec.rb:755:in 'Class#new'
+     # ./spec/statement_client_spec.rb:755:in 'block (2 levels) in <top (required)>'
+     # /usr/local/bundle/gems/webmock-3.42.0/lib/webmock/rspec.rb:39:in 'block (2 levels) in <top (required)>'
+     # ------------------
+     # --- Caused by: ---
+     # ArgumentError:
+     #   wrong number of arguments (given 2, expected 1)
+     #   /tmp/commitkin-gem-20261213-1-rbcu6u/gems/json-2.21.2/lib/json/common.rb:247:in 'parse'
+
+  2) Trino::Client::StatementClient#query_id returns query_id
+     Failure/Error: raise e
+
+     Trino::Client::TrinoHttpError:
+       Trino API returned unexpected data format. wrong number of arguments (given 2, expected 1)
+     # ./lib/trino/client/statement_client.rb:147:in 'Trino::Client::StatementClient#exception!'
+     # ./lib/trino/client/statement_client.rb:198:in 'Trino::Client::StatementClient#parse_body'
+     # ./lib/trino/client/statement_client.rb:94:in 'Trino::Client::StatementClient#post_query_request!'
+     # ./lib/trino/client/statement_client.rb:59:in 'Trino::Client::StatementClient#initialize'
+     # ./spec/statement_client_spec.rb:408:in 'Class#new'
+     # ./spec/statement_client_spec.rb:408:in 'block (3 levels) in <top (required)>'
+     # /usr/local/bundle/gems/webmock-3.42.0/lib/webmock/rspec.rb:39:in 'block (2 levels) in <top (required)>'
+     # ------------------
+     # --- Caused by: ---
+     # ArgumentError:
+     #   wrong number of arguments (given 2, expected 1)
+     #   /tmp/commitkin-gem-20261213-1-rbcu6u/gems/json-2.21.2/lib/json/common.rb:247:in 'parse'
+
+Finished in 0.01267 seconds (files took 0.30478 seconds to load)
+2 examples, 2 failures
+
+Failed examples:
+
+rspec ./spec/statement_client_spec.rb:743 # Trino::Client::StatementClient parse nested json properly
+rspec ./spec/statement_client_spec.rb:401 # Trino::Client::StatementClient#query_id returns query_id
+
+Coverage report generated for RSpec to /work/coverage.
+Line Coverage: 100.0% (0 / 0)
+Stopped processing SimpleCov as a previous error not related to SimpleCov has been detected
+
+=== Proposed merge retry
+COMMITKIN_BUNDLE {"installed":"b365c5d247a56b405cb1a7a99235d8d9ed0f296291a9ab633a051fec727ecc6b","dependencies":"49411722c4e9f8645d5fd4b88558b634d77d880f42af4de153ab472ef28f7b9c","artifact":"b365c5d247a56b405cb1a7a99235d8d9ed0f296291a9ab633a051fec727ecc6b"}
+COMMITKIN_TEST_START
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+["/tmp/commitkin-gem-20261213-1-7jb2o8/gems/json-2.21.2/lib/json/common.rb", 247]
+[[:req, :source], [:key, :on_load], [:key, :object_class], [:key, :array_class], [:keyrest, :options]]
+["/work/lib/trino/client/statement_client.rb", 31]
+/tmp/commitkin-gem-20261213-1-7jb2o8/gems/json-2.21.2/lib/json/ext/parser.so
+archive b365c5d247a56b405cb1a7a99235d8d9ed0f296291a9ab633a051fec727ecc6b
+addressable-2.9.2 base64-0.3.0 bigdecimal-4.1.4 bundler-2.6.9 crack-1.0.1 diff-lcs-1.6.2 docile-1.4.1 docker-api-2.5.0 excon-1.13.0 faraday-2.16.0 faraday-follow_redirects-0.5.0 faraday-gzip-3.2.0 faraday-net_http-3.5.0 hashdiff-1.3.0 logger-1.7.0 msgpack-1.8.7 net-http-0.11.0 net-protocol-0.4.0 public_suffix-7.1.0 rexml-3.4.7 rspec-3.13.2 rspec-core-3.13.7 rspec-expectations-3.13.6 rspec-mocks-3.13.9 rspec-support-3.13.8 simplecov-0.22.0 simplecov-html-0.13.2 simplecov_json_formatter-0.1.4 timeout-0.6.1 tiny-presto-0.0.10 trino-client-2.3.1 uri-1.1.3 webmock-3.42.0 zlib-3.3.1
+Run options: include {locations: {"./spec/statement_client_spec.rb" => [401, 743]}}
+
+Trino::Client::StatementClient
+  parse nested json properly (FAILED - 1)
+  #query_id
+    returns query_id (FAILED - 2)
+
+Failures:
+
+  1) Trino::Client::StatementClient parse nested json properly
+     Failure/Error: raise e
+
+     Trino::Client::TrinoHttpError:
+       Trino API returned unexpected data format. wrong number of arguments (given 2, expected 1)
+     # ./lib/trino/client/statement_client.rb:147:in 'Trino::Client::StatementClient#exception!'
+     # ./lib/trino/client/statement_client.rb:198:in 'Trino::Client::StatementClient#parse_body'
+     # ./lib/trino/client/statement_client.rb:94:in 'Trino::Client::StatementClient#post_query_request!'
+     # ./lib/trino/client/statement_client.rb:59:in 'Trino::Client::StatementClient#initialize'
+     # ./spec/statement_client_spec.rb:755:in 'Class#new'
+     # ./spec/statement_client_spec.rb:755:in 'block (2 levels) in <top (required)>'
+     # /usr/local/bundle/gems/webmock-3.42.0/lib/webmock/rspec.rb:39:in 'block (2 levels) in <top (required)>'
+     # ------------------
+     # --- Caused by: ---
+     # ArgumentError:
+     #   wrong number of arguments (given 2, expected 1)
+     #   /tmp/commitkin-gem-20261213-1-7jb2o8/gems/json-2.21.2/lib/json/common.rb:247:in 'parse'
+
+  2) Trino::Client::StatementClient#query_id returns query_id
+     Failure/Error: raise e
+
+     Trino::Client::TrinoHttpError:
+       Trino API returned unexpected data format. wrong number of arguments (given 2, expected 1)
+     # ./lib/trino/client/statement_client.rb:147:in 'Trino::Client::StatementClient#exception!'
+     # ./lib/trino/client/statement_client.rb:198:in 'Trino::Client::StatementClient#parse_body'
+     # ./lib/trino/client/statement_client.rb:94:in 'Trino::Client::StatementClient#post_query_request!'
+     # ./lib/trino/client/statement_client.rb:59:in 'Trino::Client::StatementClient#initialize'
+     # ./spec/statement_client_spec.rb:408:in 'Class#new'
+     # ./spec/statement_client_spec.rb:408:in 'block (3 levels) in <top (required)>'
+     # /usr/local/bundle/gems/webmock-3.42.0/lib/webmock/rspec.rb:39:in 'block (2 levels) in <top (required)>'
+     # ------------------
+     # --- Caused by: ---
+     # ArgumentError:
+     #   wrong number of arguments (given 2, expected 1)
+     #   /tmp/commitkin-gem-20261213-1-7jb2o8/gems/json-2.21.2/lib/json/common.rb:247:in 'parse'
+
+Finished in 0.01327 seconds (files took 0.30458 seconds to load)
+2 examples, 2 failures
+
+Failed examples:
+
+rspec ./spec/statement_client_spec.rb:743 # Trino::Client::StatementClient parse nested json properly
+rspec ./spec/statement_client_spec.rb:401 # Trino::Client::StatementClient#query_id returns query_id
+
+Stopped processing SimpleCov as a previous error not related to SimpleCov has been detected
+Coverage report generated for RSpec to /work/coverage.
+Line Coverage: 100.0% (0 / 0)
